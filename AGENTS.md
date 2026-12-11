@@ -1,0 +1,17 @@
+# Project rules
+- Goal: lightweight client for Motion Learning App with only Login, Tests, and Practice. Nothing extra.
+- Tech: React Native (TypeScript) with Material 3 Expressive. Build command: `cd android && ./gradlew assembleDebug`. Target: Android.
+- Work on one feature or one error at a time.
+- Read the full error first and explain the cause before changing code.
+- Make the smallest change that fixes it. Do not rewrite files that work.
+- After each change, build or run it and report the result.
+- If the same error appears twice, stop and try a different approach.
+- Commit before any big change.
+- Ask before deleting files or adding dependencies.
+- Never guess API endpoints. Use only ones I give you or that appear in logs.
+- Known problems:
+  - Metro bundling failed with @expo/vector-icons (resolved by switching to react-native-vector-icons + native Android font linking)
+  - react-native-paper requires @react-native-vector-icons/material-design-icons mock module
+  - MyScheduleScreen had syntax error with extra closing brace (fixed by extracting render functions)
+  - ProfileHomeScreen had duplicate Animated import (removed)
+  - metro.config.js needed extraNodeModules alias for @react-native-vector-icons/material-design-icons

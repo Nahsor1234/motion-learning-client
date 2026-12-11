@@ -43,6 +43,38 @@ Base URL: `https://learning.motion.ac.in/motioneducation/api/v1/`
 - Analysis: `/subjectWiseAnalysis`, `/topicWiseComparison`, `/getPerformanceInsights`
 - Profile: `/myschedule`, `/mynoteslist`, `/doubt/history`, `/get/referral/data`
 
+## What Works
+
+- ✅ Complete React Native app structure with 28 screens
+- ✅ Material 3 Expressive design with Moss Green theme
+- ✅ Type-safe navigation with React Navigation 6
+- ✅ Zustand stores for auth and theme
+- ✅ Axios API service with all endpoints mapped
+- ✅ Android project with Material 3 theme (light/dark)
+- ✅ Native Android font linking for react-native-vector-icons
+- ✅ Git repo pushed to GitHub (private)
+
+## Current Build Error (Metro Bundling)
+
+The Metro bundler fails with:
+```
+error Unable to resolve module @react-native-vector-icons/material-design-icons from /root/workspace/motion_client/node_modules/react-native-paper/lib/commonjs/components/MaterialCommunityIcon.js
+```
+
+**Cause:** react-native-paper tries to load `@react-native-vector-icons/material-design-icons` (new per-icon package), but it doesn't exist on npm. The fallback to `@expo/vector-icons/MaterialCommunityIcons` also fails because we uninstalled it.
+
+**Attempted fixes (all failed):**
+1. Mock module at `node_modules/@react-native-vector-icons/material-design-icons/index.js` → Metro still can't resolve it
+2. Alias in `metro.config.js` extraNodeModules → Metro still tries original path
+3. BlockList for font files → doesn't help with module resolution
+
+## Workaround Needed
+
+One of:
+1. Reinstall `@expo/vector-icons` alongside `react-native-vector-icons` (both can coexist)
+2. Patch `react-native-paper`'s `MaterialCommunityIcon.js` to use `react-native-vector-icons/MaterialCommunityIcons` directly
+3. Use `patch-package` to fix the paper dependency
+
 ## Building the APK
 
 ### Prerequisites
