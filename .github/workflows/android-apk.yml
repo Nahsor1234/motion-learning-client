@@ -37,6 +37,9 @@ jobs:
       - name: Install JavaScript dependencies
         run: npm ci --prefer-offline --no-audit --no-fund
 
+      - name: Apply React Native Paper icon compatibility patch
+        run: npx --yes patch-package@8.0.0
+
       - name: Verify preinstalled Android SDK and NDK
         run: |
           test -d "$ANDROID_HOME/platforms/android-34" || { echo "Android SDK platform 34 is missing"; exit 1; }
@@ -62,7 +65,7 @@ jobs:
           if [ ! -f android/gradlew ] || [ ! -f android/gradle/wrapper/gradle-wrapper.jar ]; then
             bootstrap_dir="$RUNNER_TEMP/gradle-wrapper-bootstrap"
             mkdir -p "$bootstrap_dir"
-            printf "rootProject.name = 'wrapper-bootstrap'\n" > "$bootstrap_dir/settings.gradle"
+            printf "rootProject.name = 'wrapper-bootstrap'\\n" > "$bootstrap_dir/settings.gradle"
             gradle -p "$bootstrap_dir" wrapper --gradle-version 8.6 --distribution-type bin
             mkdir -p android/gradle/wrapper
             cp "$bootstrap_dir/gradlew" android/gradlew
