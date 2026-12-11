@@ -1,0 +1,38 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/md_sys_color_primary</item>
+        <item name="colorPrimaryVariant">@color/md_sys_color_primary_fixed_dim</item>
+        <item name="colorOnPrimary">@color/md_sys_color_on_primary</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/md_sys_color_secondary</item>
+        <item name="colorSecondaryVariant">@color/md_sys_color_secondary_fixed_dim</item>
+        <item name="colorOnSecondary">@color/md_sys_color_on_secondary</item>
+        <!-- Tertiary brand color. -->
+        <item name="colorTertiary">@color/md_sys_color_tertiary</item>
+        <item name="colorTertiaryVariant">@color/md_sys_color_tertiary_fixed_dim</item>
+        <item name="colorOnTertiary">@color/md_sys_color_on_tertiary</item>
+        <!-- Error color. -->
+        <item name="colorError">@color/md_sys_color_error</item>
+        <item name="colorOnError">@color/md_sys_color_on_error</item>
+        <!-- Background colors. -->
+        <item name="android:colorBackground">@color/md_sys_color_background</item>
+        <item name="colorSurface">@color/md_sys_color_surface</item>
+        <item name="colorOnSurface">@color/md_sys_color_on_surface</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <!-- Edge-to-edge -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:fitsSystemWindows">false</item>
+    </style>
+
+    <style name="SplashTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_screen</item>
+        <item name="android:statusBarColor">@color/md_sys_color_primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

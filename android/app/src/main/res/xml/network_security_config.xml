@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">learning.motion.ac.in</domain>
+        <domain includeSubdomains="true">quizmaster.motion.ac.in</domain>
+        <domain includeSubdomains="true">mis.mescray001.com</domain>
+        <domain includeSubdomains="true">pinpoint.campaign.campaign_activity_id</domain>
+    </domain-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

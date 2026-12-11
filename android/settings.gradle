@@ -1,0 +1,10 @@
+rootProject.name = 'MotionLearningClient'
+
+include ':app'
+
+includeBuild('../node_modules/@react-native/gradle-plugin')
+
+def reactNativeConfigFile = file('../node_modules/react-native/cli-platform-android/native_modules.gradle')
+if (reactNativeConfigFile.exists()) {
+    apply from: reactNativeConfigFile
+}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Moss Green Material 3 Color Scheme -->
+    <color name="md_sys_color_primary">#4A7C1E</color>
+    <color name="md_sys_color_on_primary">#FFFFFF</color>
+    <color name="md_sys_color_primary_container">#D4F5A0</color>
+    <color name="md_sys_color_on_primary_container">#1A2E00</color>
+    <color name="md_sys_color_secondary">#5A7C3E</color>
+    <color name="md_sys_color_on_secondary">#FFFFFF</color>
+    <color name="md_sys_color_secondary_container">#DCE8D0</color>
+    <color name="md_sys_color_on_secondary_container">#182E0A</color>
+    <color name="md_sys_color_tertiary">#3E6B7C</color>
+    <color name="md_sys_color_on_tertiary">#FFFFFF</color>
+    <color name="md_sys_color_tertiary_container">#D0E8F0</color>
+    <color name="md_sys_color_on_tertiary_container">#00212E</color>
+    <color name="md_sys_color_error">#BA1A1A</color>
+    <color name="md_sys_color_on_error">#FFFFFF</color>
+    <color name="md_sys_color_error_container">#FFDAD6</color>
+    <color name="md_sys_color_on_error_container">#93000A</color>
+    <color name="md_sys_color_background">#FDFDF8</color>
+    <color name="md_sys_color_on_background">#1C1E1A</color>
+    <color name="md_sys_color_surface">#FFFFFF</color>
+    <color name="md_sys_color_on_surface">#1C1E1A</color>
+    <color name="md_sys_color_surface_variant">#F5F5F0</color>
+    <color name="md_sys_color_on_surface_variant">#4A4C47</color>
+    <color name="md_sys_color_outline">#858580</color>
+    <color name="md_sys_color_outline_variant">#D0D0CB</color>
+    <color name="md_sys_color_shadow">#000000</color>
+    <color name="md_sys_color_scrim">#000000</color>
+    <color name="md_sys_color_inverse_surface">#282A25</color>
+    <color name="md_sys_color_inverse_on_surface">#F0F0EB</color>
+    <color name="md_sys_color_inverse_primary">#8FD93A</color>
+    <color name="md_sys_color_primary_fixed">#D4F5A0</color>
+    <color name="md_sys_color_on_primary_fixed">#1A2E00</color>
+    <color name="md_sys_color_primary_fixed_dim">#A8D970</color>
+    <color name="md_sys_color_on_primary_fixed_variant">#364D0D</color>
+    <color name="md_sys_color_secondary_fixed">#DCE8D0</color>
+    <color name="md_sys_color_on_secondary_fixed">#182E0A</color>
+    <color name="md_sys_color_secondary_fixed_dim">#C0D0B0</color>
+    <color name="md_sys_color_on_secondary_fixed_variant">#40562A</color>
+    <color name="md_sys_color_tertiary_fixed">#D0E8F0</color>
+    <color name="md_sys_color_on_tertiary_fixed">#00212E</color>
+    <color name="md_sys_color_tertiary_fixed_dim">#A8D0E0</color>
+    <color name="md_sys_color_on_tertiary_fixed_variant">#253B47</color>
+</resources>
