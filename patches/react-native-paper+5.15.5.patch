@@ -1,10 +1,14 @@
 diff --git a/node_modules/react-native-paper/lib/commonjs/components/MaterialCommunityIcon.js b/node_modules/react-native-paper/lib/commonjs/components/MaterialCommunityIcon.js
 --- a/node_modules/react-native-paper/lib/commonjs/components/MaterialCommunityIcon.js
 +++ b/node_modules/react-native-paper/lib/commonjs/components/MaterialCommunityIcon.js
-@@ -22,5 +22,5 @@
+@@ -1,9 +1,9 @@
+ const loadIconModule = () => {
    try {
-     // Optionally require vector-icons
-     MaterialCommunityIcons =
--      require('@react-native-vector-icons/material-design-icons').default;
-+      require('react-native-vector-icons/MaterialCommunityIcons').default;
+-    return require('@react-native-vector-icons/material-design-icons').default;
++    return require('react-native-vector-icons/MaterialCommunityIcons').default;
    } catch (e) {
+     try {
+-      return require('@expo/vector-icons/MaterialCommunityIcons').default;
++      return require('react-native-vector-icons/MaterialCommunityIcons').default;
+     } catch (e) {
+       try {
