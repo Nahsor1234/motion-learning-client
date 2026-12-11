@@ -11,8 +11,8 @@
     <application
         android:name=".MainApplication"
         android:label="@string/app_name"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:roundIcon="@android:drawable/sym_def_app_icon"
         android:allowBackup="false"
         android:theme="@style/AppTheme"
         android:supportsRtl="true"
@@ -20,7 +20,7 @@
         android:usesCleartextTraffic="false"
         android:extractNativeLibs="true"
         android:enableOnBackInvokedCallback="true">
-        
+
         <activity
             android:name=".MainActivity"
             android:label="@string/app_name"
@@ -32,7 +32,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Deep linking for test results, etc. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -44,13 +43,7 @@
         <activity
             android:name="com.facebook.react.devsupport.DevSettingsActivity"
             android:exported="false" />
-            
-        <meta-data
-            android:name="expo.modules.updates.EXPO_UPDATE_URL"
-            android:value="https://u.expo.dev/your-project-id" />
-        <meta-data
-            android:name="expo.modules.updates.EXPO_SDK_VERSION"
-            android:value="50.0.0" />
+
     </application>
 
     <queries>
