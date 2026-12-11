@@ -37,8 +37,12 @@ jobs:
       - name: Install JavaScript dependencies
         run: npm ci --prefer-offline --no-audit --no-fund
 
-      - name: Apply React Native Paper icon compatibility patch
-        run: npx --yes patch-package@8.0.0
+      - name: Inspect and patch React Native Paper icon loader
+        run: |
+          target="node_modules/react-native-paper/lib/commonjs/components/MaterialCommunityIcon.js"
+          echo "Installed Paper icon loader:"
+          grep -n -A24 -B3 "loadIconModule" "$target"
+          npx --yes patch-package@8.0.0
 
       - name: Verify preinstalled Android SDK and NDK
         run: |
