@@ -37,10 +37,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools'
-
-      - name: Install Android SDK components
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;25.2.9519653"
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0 ndk;25.2.9519653'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -48,10 +45,10 @@ jobs:
           gradle-version: '8.6'
 
       - name: Install JavaScript dependencies
-        run: npm ci
+        run: npm ci --prefer-offline --no-audit --no-fund
 
       - name: Build debug APK
-        run: gradle -p android --no-daemon --stacktrace assembleDebug
+        run: gradle -p android --stacktrace --build-cache --parallel assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
