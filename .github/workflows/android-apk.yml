@@ -1,4 +1,4 @@
-name: Android APK CI
+name: Android Release APK CI
 
 on:
   push:
@@ -14,9 +14,9 @@ concurrency:
 
 jobs:
   build:
-    name: Build Android APK
+    name: Build Android Release APK
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
@@ -34,37 +34,54 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          packages: 'platform-tools platforms;android-34 build-tools;34.0.0 ndk;25.2.9519653'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.6'
-
       - name: Install JavaScript dependencies
         run: npm ci --prefer-offline --no-audit --no-fund
 
-      - name: Build debug APK
-        run: gradle -p android --stacktrace --build-cache --parallel assembleDebug
+      - name: Verify preinstalled Android SDK and NDK
+        run: |
+          test -d "$ANDROID_HOME/platforms/android-34" || { echo "Android SDK platform 34 is missing"; exit 1; }
+          test -d "$ANDROID_HOME/build-tools/34.0.0" || { echo "Android build-tools 34.0.0 are missing"; exit 1; }
+          test -d "$ANDROID_HOME/ndk/27.3.13750724" || { echo "Android NDK 27.3.13750724 is missing"; exit 1; }
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+      # This repository currently has no Gradle Wrapper files. Generate a project-local
+      # Gradle 8.6 wrapper using the Gradle installation on the hosted runner.
+      - name: Bootstrap Gradle Wrapper
+        run: |
+          if [ ! -f android/gradlew ] || [ ! -f android/gradle/wrapper/gradle-wrapper.jar ]; then
+            bootstrap_dir="$RUNNER_TEMP/gradle-wrapper-bootstrap"
+            mkdir -p "$bootstrap_dir"
+            printf "rootProject.name = 'wrapper-bootstrap'\n" > "$bootstrap_dir/settings.gradle"
+            gradle -p "$bootstrap_dir" wrapper --gradle-version 8.6 --distribution-type bin
+            mkdir -p android/gradle/wrapper
+            cp "$bootstrap_dir/gradlew" android/gradlew
+            cp "$bootstrap_dir/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/
+            cp "$bootstrap_dir/gradle/wrapper/gradle-wrapper.properties" android/gradle/wrapper/
+            chmod +x android/gradlew
+          fi
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Cache CMake and NDK build outputs
+        uses: actions/cache@v4
         with:
-          name: motion-learning-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
+          path: |
+            android/app/.cxx
+            node_modules/**/android/.cxx
+          key: cxx-${{ runner.os }}-${{ hashFiles('package-lock.json', 'android/gradle.properties') }}
+          restore-keys: |
+            cxx-${{ runner.os }}-
+
+      - name: Build standalone release APK
+        run: ./android/gradlew -p android assembleRelease --build-cache --parallel --stacktrace
 
       - name: Publish APK to GitHub Releases
         if: success()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}-${{ github.run_attempt }}
-          name: Android build #${{ github.run_number }}
+          name: Android release build #${{ github.run_number }}
           prerelease: true
           generate_release_notes: true
-          files: android/app/build/outputs/apk/debug/*.apk
+          files: android/app/build/outputs/apk/release/*.apk
           fail_on_unmatched_files: true
